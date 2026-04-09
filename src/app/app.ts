@@ -1,12 +1,45 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('resume-frontend');
+  selectedFile: File | null = null;
+  feedback: string = '';
+  error: string = '';
+  loading: boolean = false;
+
+  constructor(private http: HttpClient) {}
+
+  onFileSelected(event: any) {
+    this.selectedFile = event.target.files[0];
+    this.feedback = '';
+    this.error = '';
+  }
+
+  analyzeResume() {
+    if (!this.selectedFile) return;
+    this.loading = true;
+    this.feedback = '';
+    this.error = '';
+    const formData = new FormData();
+    formData.append('file', this.selectedFile);
+    this.http.post<any>('http://127.0.0.1:8000/analyze', formData)
+      .subscribe({
+        next: (res: any) => {
+          this.feedback = res.feedback;
+          this.loading = false;
+        },
+        error: (err: any) => {
+          this.error = 'Something went wrong. Please try again.';
+          this.loading = false;
+        }
+      });
+  }
 }
