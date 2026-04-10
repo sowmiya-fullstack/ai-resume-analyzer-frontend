@@ -2,7 +2,7 @@
   <h1>AI Resume Analyzer</h1>
   <p>Upload your resume and get AI-powered feedback!</p>
   <div class="upload-box">
-    <input type="file" (change)="onFileSelected($event)" accept=".txt"/>
+    <input type="file" (change)="onFileSelected($event)" accept=".txt,.pdf"/>
     <button (click)="analyzeResume()" [disabled]="!selectedFile || loading">
       @if (loading) { Analyzing... } @else { Analyze Resume }
     </button>
