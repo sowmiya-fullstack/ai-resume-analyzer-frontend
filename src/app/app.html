@@ -16,22 +16,32 @@
     </button>
   </div>
 
+  <div class="jd-box">
+    <label class="jd-label">Job Description (optional)</label>
+    <textarea 
+      [(ngModel)]="jobDescription" 
+      placeholder="Paste the job description here to get a JD match score..."
+      rows="5">
+    </textarea>
+  </div>
+
   @if (loading) {
     <div class="loading">
       <div class="spinner"></div>
       <p>Analyzing your resume...</p>
     </div>
   }
-@if (feedback) {
-  <div class="feedback">
-    <div class="feedback-header">
-      <h2>AI Feedback</h2>
+
+  @if (feedback) {
+    <div class="feedback">
+      <div class="feedback-header">
+        <h2>AI Feedback</h2>
+      </div>
+      <div class="feedback-content">
+        <pre>{{ feedback }}</pre>
+      </div>
     </div>
-    <div class="feedback-content">
-      <pre>{{ feedback }}</pre>
-    </div>
-  </div>
-}
+  }
 
   @if (error) {
     <div class="error"><p>{{ error }}</p></div>
