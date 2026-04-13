@@ -1,18 +1,38 @@
 <div class="container">
-  <h1>AI Resume Analyzer</h1>
-  <p>Upload your resume and get AI-powered feedback!</p>
+  <div class="header">
+    <h1>AI Resume Analyzer</h1>
+    <p>Upload your resume and get AI-powered feedback instantly!</p>
+  </div>
+
   <div class="upload-box">
-    <input type="file" (change)="onFileSelected($event)" accept=".txt,.pdf"/>
+    <div class="file-info">
+      <input type="file" id="fileInput" (change)="onFileSelected($event)" accept=".txt,.pdf"/>
+      <label for="fileInput" class="file-label">
+        @if (selectedFile) { {{ selectedFile.name }} } @else { Choose PDF or TXT file }
+      </label>
+    </div>
     <button (click)="analyzeResume()" [disabled]="!selectedFile || loading">
       @if (loading) { Analyzing... } @else { Analyze Resume }
     </button>
   </div>
-  @if (feedback && feedback.length > 0) {
-    <div class="feedback">
-      <h2>AI Feedback:</h2>
-      <pre>{{ feedback }}</pre>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing your resume...</p>
     </div>
   }
+@if (feedback) {
+  <div class="feedback">
+    <div class="feedback-header">
+      <h2>AI Feedback</h2>
+    </div>
+    <div class="feedback-content">
+      <pre>{{ feedback }}</pre>
+    </div>
+  </div>
+}
+
   @if (error) {
     <div class="error"><p>{{ error }}</p></div>
   }
